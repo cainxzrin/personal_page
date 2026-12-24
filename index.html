@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#dcecf0"><title>我的小小世界｜個人介紹</title>
 <link rel="preconnect" href="https://fontsapi.zeoseven.com"><link rel="stylesheet" href="https://fontsapi.zeoseven.com/2115/main/result.css">
 <style>
-:root{--ink:#526575;--muted:#7d8b96;--page-bg:linear-gradient(135deg,#d9edf2,#e3eee9 30%,#f5f5f3 55%,#f8e5ed 78%,#e9e0f5);--font-scale:1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font-family:"GenRyuMin2 TC R","Noto Serif TC",serif;background:var(--page-bg);background-attachment:fixed;transition:background .4s}
-.ambient{position:fixed;width:350px;height:350px;border-radius:50%;filter:blur(75px);opacity:.4;pointer-events:none;z-index:0}.a{background:#b9dfe5;top:-140px;left:-130px}.b{background:#e8cde2;right:-140px;bottom:-150px}
+:root{--ink:#526575;--muted:#7d8b96;--page-bg:linear-gradient(135deg,#d9edf2,#e3eee9 30%,#f5f5f3 55%,#f8e5ed 78%,#e9e0f5);--mx:0px;--my:0px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font-family:"GenRyuMin2 TC R","Noto Serif TC",serif;background:var(--page-bg);background-attachment:fixed;background-size:120% 120%;background-position:calc(50% + var(--mx)) calc(50% + var(--my));transition:background-position .16s ease-out}
+.ambient{position:fixed;width:350px;height:350px;border-radius:50%;filter:blur(75px);opacity:.4;pointer-events:none;z-index:0;transform:translate(calc(var(--mx)*-.35),calc(var(--my)*-.35));transition:transform .18s ease-out}.a{background:#b9dfe5;top:-140px;left:-130px}.b{background:#e8cde2;right:-140px;bottom:-150px}
 .toolbar{position:relative;z-index:1;width:min(100%,760px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;padding:12px 15px;border:1px solid #ffffffb8;border-radius:18px;background:#ffffff80;backdrop-filter:blur(16px);box-shadow:0 8px 28px #5c6f7d12}
 .tool-group{display:flex;align-items:center;gap:7px}.tool-label{color:#84939c;font-size:11px;letter-spacing:.08em;white-space:nowrap}
 .tool-btn{border:1px solid #becfd1;background:#ffffffb8;color:#71838d;border-radius:99px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;transition:.2s}.tool-btn:hover,.tool-btn.active{background:#829fa8;color:white;border-color:#829fa8}
@@ -17,30 +17,21 @@ main{position:relative;z-index:1;width:min(100%,720px);padding:clamp(28px,7vw,60
 .portrait-wrap{width:154px;height:154px;margin:0 auto 25px;padding:7px;border-radius:50%;background:linear-gradient(140deg,#b9dfe3,#fff,#e8cde2,#d9c8ed);box-shadow:0 12px 32px #70919f33,inset 0 0 0 1px #ffffffcc}
 .portrait{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;border:3px solid #fffffff2}
 .eyebrow{display:inline-block;padding:8px 15px;border-radius:99px;background:#d8ebebbb;color:#718b8d;font-size:11px;letter-spacing:.18em}
-h1{margin:22px 0 12px;font-size:calc(clamp(30px,6.8vw,46px)*var(--font-scale));font-weight:600;letter-spacing:.07em;color:#596b78;line-height:1.4}
-.intro{margin:0 auto;max-width:450px;color:var(--muted);line-height:2.1;font-size:calc(15px*var(--font-scale))}
+h1{margin:22px 0 12px;font-size:clamp(30px,6.8vw,46px);font-weight:600;letter-spacing:.07em;color:#596b78;line-height:1.4}
+.intro{margin:0 auto;max-width:450px;color:var(--muted);line-height:2.1;font-size:15px}
 .line{width:54px;height:2px;margin:28px auto;border-radius:9px;background:linear-gradient(90deg,#a9d4d8,#d9bfdc,#e8c5d2)}
-h2{margin:0 0 17px;font-size:calc(13px*var(--font-scale));font-weight:500;letter-spacing:.2em;color:#84929a}
-.hobbies{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.hobby{padding:10px 20px;border-radius:99px;background:#ffffffcc;border:1px solid #cf dcde;color:#71858b;font-size:calc(14px*var(--font-scale))}
-.motto{max-width:480px;margin:0 auto;padding:20px 18px;border-radius:20px;background:linear-gradient(120deg,#d9edf29e,#e8e0f394,#f9e5ed9e);border:1px solid #ffffffd9;color:#687783;font-size:calc(22px*var(--font-scale));line-height:1.9;letter-spacing:.08em}
+h2{margin:0 0 17px;font-size:13px;font-weight:500;letter-spacing:.2em;color:#84929a}
+.hobbies{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.hobby{padding:10px 20px;border-radius:99px;background:#ffffffcc;border:1px solid #cfdcde;color:#71858b;font-size:14px}
+.motto{max-width:480px;margin:0 auto;padding:20px 18px;border-radius:20px;background:linear-gradient(120deg,#d9edf29e,#e8e0f394,#f9e5ed9e);border:1px solid #ffffffd9;color:#687783;font-size:22px;line-height:1.9;letter-spacing:.08em}
 .motto small{display:block;margin-bottom:7px;color:#91a0a5;font-size:10px;letter-spacing:.22em}
-.social{display:inline-flex;align-items:center;gap:9px;margin-top:29px;padding:13px 24px;border-radius:99px;text-decoration:none;color:white;font-size:calc(13px*var(--font-scale));letter-spacing:.05em;background:linear-gradient(110deg,#9dcbd0,#b9cbd0 42%,#d4b8d4 76%,#dfb8c9);box-shadow:0 8px 22px #a7b7c240;transition:transform .2s,box-shadow .2s}.social:hover{transform:translateY(-3px);box-shadow:0 12px 26px #a7b7c259}
+.social{display:inline-flex;align-items:center;gap:9px;margin-top:29px;padding:13px 24px;border-radius:99px;text-decoration:none;color:white;font-size:13px;letter-spacing:.05em;background:linear-gradient(110deg,#9dcbd0,#b9cbd0 42%,#d4b8d4 76%,#dfb8c9);box-shadow:0 8px 22px #a7b7c240;transition:transform .2s,box-shadow .2s}.social:hover{transform:translateY(-3px);box-shadow:0 12px 26px #a7b7c259}
 footer{margin-top:35px;color:#a0aab0;font-size:10px;letter-spacing:.13em}
 @media(max-width:560px){body{padding:16px 10px 28px}.toolbar{gap:9px}.tool-group{gap:5px}main{border-radius:25px}.portrait-wrap{width:136px;height:136px}}
 </style></head>
 <body>
 <div class="ambient a"></div><div class="ambient b"></div>
-<nav class="toolbar" aria-label="頁面自訂設定">
+<nav class="toolbar" aria-label="語言設定">
 <div class="tool-group"><span class="tool-label" data-i18n="language">語言</span><button class="tool-btn active" id="zhBtn" type="button">中文</button><button class="tool-btn" id="enBtn" type="button">EN</button></div>
-<span aria-hidden="true" style="color:#c4d0d3">·</span>
-<div class="tool-group"><span class="tool-label" data-i18n="background">背景</span>
-<button class="swatch active" type="button" aria-label="柔霧漸層" data-theme="mist" style="background:linear-gradient(135deg,#d9edf2,#e3eee9,#f8e5ed,#e9e0f5)"></button>
-<button class="swatch" type="button" aria-label="海鹽藍" data-theme="blue" style="background:linear-gradient(135deg,#d8e9f7,#c8dce8,#e4edf1)"></button>
-<button class="swatch" type="button" aria-label="奶油暖調" data-theme="cream" style="background:linear-gradient(135deg,#f5eadb,#f1e2d8,#e9e6db)"></button>
-<button class="swatch" type="button" aria-label="薰衣草紫" data-theme="lilac" style="background:linear-gradient(135deg,#e8e0f5,#e5d9ec,#f5e5ee)"></button>
-<input id="customColor" type="color" value="#e5edf0" aria-label="自訂背景顏色"></div>
-<span aria-hidden="true" style="color:#c4d0d3">·</span>
-<div class="tool-group"><label class="tool-label" for="fontSize" data-i18n="fontSize">字體大小</label><input class="size-control" id="fontSize" type="range" min="0.85" max="1.2" step="0.05" value="1"></div>
 </nav>
 <main>
 <div class="portrait-wrap"><img class="portrait" src="./952515945_1799818514430117_6963927323291398893_n.jpg" alt="個人照片"></div>
@@ -63,5 +54,18 @@ document.getElementById("zhBtn").addEventListener("click",()=>setLanguage("zh"))
 const themes={mist:"linear-gradient(135deg,#d9edf2 0%,#e3eee9 30%,#f5f5f3 55%,#f8e5ed 78%,#e9e0f5 100%)",blue:"linear-gradient(135deg,#d8e9f7 0%,#c8dce8 48%,#e4edf1 100%)",cream:"linear-gradient(135deg,#f5eadb 0%,#f1e2d8 50%,#e9e6db 100%)",lilac:"linear-gradient(135deg,#e8e0f5 0%,#e5d9ec 52%,#f5e5ee 100%)"};
 document.querySelectorAll("[data-theme]").forEach(btn=>btn.addEventListener("click",()=>{document.body.style.setProperty("--page-bg",themes[btn.dataset.theme]);document.querySelectorAll("[data-theme]").forEach(item=>item.classList.toggle("active",item===btn))}));
 document.getElementById("customColor").addEventListener("input",e=>{const c=e.target.value;document.body.style.setProperty("--page-bg","linear-gradient(135deg,"+c+",#ffffff 55%,"+c+")");document.querySelectorAll("[data-theme]").forEach(item=>item.classList.remove("active"))});
-document.getElementById("fontSize").addEventListener("input",e=>document.documentElement.style.setProperty("--font-scale",e.target.value));
+// 滑鼠移動時，背景漸層與柔光圓暈會輕輕跟著偏移
+const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+if(!motionQuery.matches){
+  window.addEventListener("pointermove",e=>{
+    const x=(e.clientX/window.innerWidth-.5)*34;
+    const y=(e.clientY/window.innerHeight-.5)*34;
+    document.documentElement.style.setProperty("--mx",x.toFixed(1)+"px");
+    document.documentElement.style.setProperty("--my",y.toFixed(1)+"px");
+  },{passive:true});
+  document.addEventListener("pointerleave",()=>{
+    document.documentElement.style.setProperty("--mx","0px");
+    document.documentElement.style.setProperty("--my","0px");
+  });
+}
 </script></body></html>

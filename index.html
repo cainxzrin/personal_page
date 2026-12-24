@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#dcecf0">
   <title>我的小小世界｜個人介紹</title>
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com">
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/2115/main/result.css">
   <style>
     :root { --ink:#53616d; --muted:#7c8992; }
     * { box-sizing: border-box; }
@@ -12,7 +14,7 @@
       margin: 0; min-height: 100vh; padding: 36px 18px;
       display: grid; place-items: center;
       color: var(--ink);
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: "GenRyuMin2 TC R", "Noto Serif TC", serif;
       background: linear-gradient(135deg, #d9edf2 0%, #e3eee9 28%, #f5f5f3 52%, #f8e5ed 76%, #e9e0f5 100%);
     }
     .glow { position: fixed; width: 340px; height: 340px; border-radius: 50%; filter: blur(65px); opacity: .42; pointer-events:none; }
@@ -27,11 +29,13 @@
     }
     .eyebrow { display:inline-block; padding:8px 15px; border-radius:99px; background:rgba(216,235,235,.7); color:#718b8d; font-size:12px; letter-spacing:.16em; }
     h1 { margin:24px 0 12px; font-size:clamp(32px, 7vw, 48px); font-weight:600; letter-spacing:.08em; color:#596b78; }
-    .intro { margin:0 auto; max-width:440px; color:var(--muted); line-height:2; font-size:15px; }
+    .intro { margin:0 auto; max-width:440px; color:var(--muted); line-height:2; font-size:16px; }
     .line { width:54px; height:2px; margin:30px auto; border-radius:9px; background:linear-gradient(90deg,#a9d4d8,#d9bfdc,#e8c5d2); }
     h2 { margin:0 0 18px; font-size:14px; font-weight:500; letter-spacing:.2em; color:#84929a; }
     .hobbies { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
-    .hobby { padding:11px 20px; border-radius:99px; background:rgba(255,255,255,.8); border:1px solid rgba(207,220,222,.75); color:#71858b; font-size:14px; }
+    .hobby { padding:11px 20px; border-radius:99px; background:rgba(255,255,255,.8); border:1px solid rgba(207,220,222,.75); color:#71858b; font-size:15px; }
+    .motto { max-width:480px; margin:0 auto; padding:22px 18px; border-radius:20px; background:linear-gradient(120deg,rgba(217,237,242,.58),rgba(232,224,243,.55),rgba(249,229,237,.58)); border:1px solid rgba(255,255,255,.8); color:#687783; font-size:clamp(19px,4vw,24px); line-height:1.9; letter-spacing:.08em; }
+    .motto small { display:block; margin-bottom:8px; color:#91a0a5; font-size:11px; letter-spacing:.22em; }
     .social { display:inline-flex; align-items:center; gap:9px; margin-top:30px; padding:13px 23px; border-radius:99px; text-decoration:none; color:#fff; font-size:14px; letter-spacing:.04em; background:linear-gradient(110deg,#9dcbd0,#b9cbd0 42%,#d4b8d4 76%,#dfb8c9); box-shadow:0 8px 22px rgba(167,183,194,.25); transition:transform .2s, box-shadow .2s; }
     .social:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(167,183,194,.35); }
     footer { margin-top:38px; color:#a0aab0; font-size:11px; letter-spacing:.13em; }
@@ -50,6 +54,13 @@
       <span class="hobby">☁︎ 跑步</span>
       <span class="hobby">🐾 遛狗</span>
     </div>
+    <div class="line"></div>
+    <h2>MY MOTTO</h2>
+    <blockquote class="motto">
+      <small>A LITTLE REMINDER</small>
+      一山還有一山高<br>
+      雞蛋還有雞蛋糕
+    </blockquote>
     <a class="social" href="https://www.instagram.com/1sikn_/" target="_blank" rel="noopener noreferrer" aria-label="前往 Instagram">
       <span>Instagram</span><span aria-hidden="true">↗</span>
     </a>

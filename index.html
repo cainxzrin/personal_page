@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#dcecf0"><title>我的小小世界｜個人介紹</title>
+<meta name="theme-color" content="#11151d"><title>我的小小世界｜個人介紹</title>
 <link rel="preconnect" href="https://fontsapi.zeoseven.com"><link rel="stylesheet" href="https://fontsapi.zeoseven.com/2115/main/result.css">
 <style>
 :root{--ink:#526575;--muted:#7d8b96;--page-bg:linear-gradient(135deg,#d9edf2,#e3eee9 30%,#f5f5f3 55%,#f8e5ed 78%,#e9e0f5);--mx:0px;--my:0px}
@@ -53,7 +53,35 @@ footer{margin-top:35px;color:#a0aab0;font-size:10px;letter-spacing:.13em}
 .color-dots{display:flex;justify-content:center;gap:13px;margin-top:15px}
 .color-dot{width:29px;height:29px;border-radius:50%;border:3px solid #ffffff;box-shadow:0 0 0 1px #d6e0e1}
 @media(max-width:480px){.favorite-grid{grid-template-columns:1fr}.fact{min-width:calc(50% - 8px)}}
-\n</style></head>
+\n
+/* 深色磨砂與寬版布局 */
+:root{--ink:#e7edf5;--muted:#aab5c4;--page-bg:radial-gradient(ellipse at 15% 10%,#283849 0%,transparent 42%),radial-gradient(ellipse at 88% 82%,#392d46 0%,transparent 40%),linear-gradient(135deg,#0b1018,#151c28 52%,#11151d);--mx:0px;--my:0px}
+body{color:var(--ink);background-color:#0b1018;background-size:130% 130%;background-position:calc(50% + var(--mx)) calc(50% + var(--my))}
+.ambient{opacity:.22;filter:blur(100px)}.a{background:#477f9a}.b{background:#86577e}
+.toolbar{width:min(100%,1120px);border-color:#ffffff20;background:#151d29a8;backdrop-filter:blur(24px) saturate(145%);box-shadow:0 12px 42px #0005}
+.tool-label{color:#a7b6c6}.tool-btn{border-color:#ffffff25;background:#ffffff0b;color:#c0ccd8}.tool-btn:hover,.tool-btn.active{background:#7898ad;color:#08111a;border-color:#91b5ca}
+main{width:min(100%,1100px);padding:clamp(28px,5vw,68px);border:1px solid #ffffff24;border-radius:34px;background:linear-gradient(145deg,#ffffff16,#ffffff08 45%,#8297aa0c);backdrop-filter:blur(30px) saturate(150%);box-shadow:0 35px 100px #0008,inset 0 1px #ffffff24;text-align:center}
+h1{color:#f0f4fa}.intro{color:#b1bdca}.eyebrow{background:#a4c6d01c;color:#b8d4e0;border:1px solid #b7d4e01f}
+.line{background:linear-gradient(90deg,transparent,#8fb8c8,#b995c6,transparent);height:1px;width:90px}
+h2,.section-title{color:#c1d0dd}.section-kicker{color:#8ea4b5}
+.fact,.favorite-card,.person-card{border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 18px 36px #0003,inset 0 1px #ffffff16;backdrop-filter:blur(18px)}
+.fact small,.favorite-card small{color:#8fa3b4}.fact strong,.favorite-card strong{color:#d9e3ed}
+.personality-tag{border-color:#ffffff2b;background:#ffffff0b;color:#d0dce7}.personality-tag:hover,.personality-tag[aria-pressed="true"]{background:#7898ad;color:#09121b;border-color:#a6c6d8}
+.trait-description{background:linear-gradient(120deg,#729db21c,#ad82ad1c);border:1px solid #ffffff18;color:#c1cfdb}
+.motto{background:linear-gradient(120deg,#729db21c,#ad82ad1c);border:1px solid #ffffff22;color:#e0e8ef;box-shadow:inset 0 1px #ffffff18}
+.motto small{color:#9db2c1}
+.social{background:linear-gradient(110deg,#557f91,#766784);box-shadow:0 12px 30px #0005}
+footer{color:#7f91a2}
+.favorite-people{max-width:760px;gap:28px;perspective:1200px}
+.person-card{cursor:grab;touch-action:none;transform-style:preserve-3d;transition:box-shadow .25s,border-color .25s;will-change:transform}
+.person-card:active{cursor:grabbing}.person-card:hover{border-color:#b8d9e555;box-shadow:0 28px 55px #0008,inset 0 1px #ffffff2c}
+.person-photo{height:350px;transform:translateZ(24px);pointer-events:none}
+.person-name{color:#e2eaf2;background:#ffffff08;transform:translateZ(12px)}
+.person-name small{color:#9eb2c2}
+@media(min-width:800px){.favorite-people{grid-template-columns:repeat(2,minmax(260px,340px));justify-content:center}.person-photo{height:390px}}
+@media(max-width:560px){main{padding:30px 20px}.person-photo{height:230px}.favorite-people{gap:14px}}
+
+</style></head>
 <body>
 <div class="ambient a"></div><div class="ambient b"></div>
 <nav class="toolbar" aria-label="語言設定">
@@ -151,4 +179,31 @@ if(!motionQuery.matches){
   document.documentElement.style.setProperty("--my","0px");
  });
 }
+
+// 可拖曳的 3D 藝人照片卡片
+document.querySelectorAll(".person-card").forEach(card=>{
+ let dragging=false,startX=0,startY=0,baseX=0,baseY=0,moveX=0,moveY=0;
+ card.addEventListener("pointerdown",e=>{
+  dragging=true;card.setPointerCapture(e.pointerId);
+  startX=e.clientX;startY=e.clientY;
+  const m=card.dataset.offset?card.dataset.offset.split(",").map(Number):[0,0];
+  baseX=m[0];baseY=m[1];card.style.transition="none";
+ });
+ card.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  moveX=baseX+e.clientX-startX;moveY=baseY+e.clientY-startY;
+  card.dataset.offset=moveX+","+moveY;
+  const rect=card.getBoundingClientRect();
+  const rx=((e.clientY-rect.top)/rect.height-.5)*-13;
+  const ry=((e.clientX-rect.left)/rect.width-.5)*13;
+  card.style.transform="translate3d("+moveX+"px,"+moveY+"px,35px) rotateX("+rx+"deg) rotateY("+ry+"deg)";
+ });
+ const release=()=>{
+  if(!dragging)return;dragging=false;card.style.transition="transform .32s ease,box-shadow .25s,border-color .25s";
+  card.style.transform="translate3d("+moveX+"px,"+moveY+"px,0) rotateX(0deg) rotateY(0deg)";
+ };
+ card.addEventListener("pointerup",release);card.addEventListener("pointercancel",release);
+ card.addEventListener("lostpointercapture",release);
+});
+
 </script></body></html>

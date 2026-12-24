@@ -111,12 +111,15 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 .person-name small{color:#e1e9f1!important}
 .person-details{display:none!important}
 @media(max-width:480px){.favorite-people{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.person-photo{height:300px!important}.person-name{font-size:16px!important;padding:18px 6px 12px!important}}
-/* 人物姓名、生日與職業資訊 */
-.person-name{bottom:88px!important;padding-bottom:8px!important}
-.person-details{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:8px 10px 13px!important;background:linear-gradient(rgba(5,10,18,.0),rgba(5,10,18,.88))!important;color:#edf3fa!important;text-align:center!important;font-size:12px!important;line-height:1.65!important}
-.person-details p{margin:2px 0!important}
-.person-details span{color:#c4d6e4!important;font-size:11px!important}
-@media(max-width:480px){.person-name{bottom:82px!important}.person-details{font-size:10px!important;padding:6px 5px 10px!important}.person-details span{font-size:10px!important}}
+/* 人物資料改為照片下方獨立資訊區，避免被 3D 卡片樣式隱藏 */
+.favorite-people .person-card{position:relative!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+.favorite-people .person-card .person-photo{position:static!important;display:block!important;width:100%!important;height:clamp(220px,42vw,340px)!important;object-fit:cover!important}
+.favorite-people .person-card .person-name{position:static!important;inset:auto!important;display:block!important;padding:14px 8px 5px!important;background:transparent!important;color:#edf3fa!important;text-shadow:none!important;font-size:18px!important}
+.favorite-people .person-card .person-name small{display:block!important;color:#c3d0dc!important}
+.favorite-people .person-card .person-details{display:block!important;position:static!important;inset:auto!important;padding:5px 10px 16px!important;margin:0!important;background:transparent!important;color:#edf3fa!important;text-align:center!important;font-size:12px!important;line-height:1.75!important}
+.favorite-people .person-card .person-details p{display:block!important;margin:3px 0!important}
+.favorite-people .person-card .person-details span{color:#a9c6d8!important;font-size:11px!important}
+@media(max-width:480px){.favorite-people .person-card .person-photo{height:230px!important}.favorite-people .person-card .person-name{font-size:16px!important}.favorite-people .person-card .person-details{font-size:10px!important;padding:4px 5px 12px!important}}
 </style></head>
 <body>
 <div class="ambient a"></div><div class="ambient b"></div>

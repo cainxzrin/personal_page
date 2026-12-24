@@ -79,13 +79,13 @@ h2,.section-title{color:#dce6ef;font-size:18px}.section-title{font-size:clamp(26
 .motto small{color:#9db2c1}
 .social{background:linear-gradient(110deg,#557f91,#766784);box-shadow:0 12px 30px #0005}
 footer{color:#aab8c6;font-size:12px}
-.favorite-people{max-width:1120px;gap:22px;perspective:1600px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.favorite-people{max-width:1120px;gap:22px;perspective:1600px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .person-card{cursor:ew-resize;touch-action:pan-y;transform-style:preserve-3d;transition:transform .18s ease,box-shadow .25s,border-color .25s;will-change:transform;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end}
 .person-card:active{cursor:ew-resize}.person-card:hover{border-color:#b8d9e555;box-shadow:0 28px 55px #0008,inset 0 1px #ffffff2c}
 .person-photo{display:block;width:100%;height:460px;max-height:60vh;object-fit:cover;object-position:center 25%;transform:translateZ(20px);pointer-events:none;filter:none;background:transparent}
 .person-name{color:#f1f5f9;font-size:24px;background:#ffffff08;transform:translateZ(12px)}
 .person-name small{color:#bdcbd8;font-size:13px}
-@media(min-width:800px){.favorite-people{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:center}.person-photo{height:460px}}
+@media(min-width:800px){.favorite-people{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center}.person-photo{height:460px}}
 @media(max-width:760px){.favorite-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.person-photo{height:320px;max-height:48vh}} @media(max-width:480px){.favorite-people{grid-template-columns:1fr;max-width:360px}.person-photo{height:420px;max-height:58vh}} @media(max-width:560px){main{padding:30px 20px}}
 
 
@@ -143,6 +143,11 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 <div class="line"></div>
 <span class="section-kicker">04 / PEOPLE I LIKE</span><h2 class="section-title" data-i18n="peopleTitle">喜歡的藝人</h2>
 <p class="intro" style="font-size:15px;margin:-4px auto 22px;color:#aebdca">按住照片左右拖曳，旋轉 3D 視角</p><div class="favorite-people">
+  <article class="person-card">
+    <img class="person-photo" src="./assets/sun-yorke.webp" alt="孫沁岳照片" loading="eager" draggable="false">
+    <div class="person-name">孫沁岳<small>YORKE SUN</small></div>
+    <div class="person-details"><p>台灣｜演員・歌手・主持人・YouTuber</p><p>生日｜1986.07.15</p></div>
+  </article>
   <article class="person-card">
     <img class="person-photo" src="./assets/hwang-inyoup.webp" alt="黃寅燁照片" loading="eager" draggable="false">
     <div class="person-name">黃寅燁<small>HWANG IN-YOUP</small></div>

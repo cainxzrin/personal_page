@@ -27,7 +27,26 @@ h2{margin:0 0 17px;font-size:13px;font-weight:500;letter-spacing:.2em;color:#849
 .social{display:inline-flex;align-items:center;gap:9px;margin-top:29px;padding:13px 24px;border-radius:99px;text-decoration:none;color:white;font-size:13px;letter-spacing:.05em;background:linear-gradient(110deg,#9dcbd0,#b9cbd0 42%,#d4b8d4 76%,#dfb8c9);box-shadow:0 8px 22px #a7b7c240;transition:transform .2s,box-shadow .2s}.social:hover{transform:translateY(-3px);box-shadow:0 12px 26px #a7b7c259}
 footer{margin-top:35px;color:#a0aab0;font-size:10px;letter-spacing:.13em}
 @media(max-width:560px){body{padding:16px 10px 28px}.toolbar{gap:9px}.tool-group{gap:5px}main{border-radius:25px}.portrait-wrap{width:136px;height:136px}}
-</style></head>
+
+/* 個人介紹新增區塊 */
+.section-kicker{display:block;margin:0 0 9px;color:#9aa9ae;font-size:10px;letter-spacing:.2em}
+.section-title{margin:0 0 20px;font-size:19px;font-weight:500;letter-spacing:.1em;color:#657986}
+.profile-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px auto 0}
+.fact{min-width:112px;padding:12px 17px;border:1px solid #ffffffd9;border-radius:16px;background:#ffffffa6}
+.fact small{display:block;margin-bottom:5px;color:#98a6aa;font-size:10px;letter-spacing:.1em}
+.fact strong{font-size:14px;font-weight:500;color:#687d87}
+.personality-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
+.personality-tag{padding:11px 19px;border:1px solid #cbdcde;border-radius:99px;background:#ffffffbd;color:#6d858d;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.personality-tag:hover,.personality-tag[aria-pressed="true"]{background:#829fa8;color:white;border-color:#829fa8;transform:translateY(-2px)}
+.trait-description{min-height:58px;max-width:480px;margin:17px auto 0;padding:15px 18px;border-radius:16px;background:linear-gradient(120deg,#d9edf27d,#f8e5ed7d);color:#71828b;font-size:13px;line-height:1.9}
+.favorite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.favorite-card{padding:18px;border:1px solid #ffffffd9;border-radius:19px;background:#ffffffa8;min-height:112px}
+.favorite-card small{display:block;margin-bottom:9px;color:#9aa8ad;font-size:10px;letter-spacing:.14em}
+.favorite-card strong{display:block;color:#687d87;font-size:15px;font-weight:500;line-height:1.8}
+.color-dots{display:flex;justify-content:center;gap:13px;margin-top:15px}
+.color-dot{width:29px;height:29px;border-radius:50%;border:3px solid #ffffff;box-shadow:0 0 0 1px #d6e0e1}
+@media(max-width:480px){.favorite-grid{grid-template-columns:1fr}.fact{min-width:calc(50% - 8px)}}
+\n</style></head>
 <body>
 <div class="ambient a"></div><div class="ambient b"></div>
 <nav class="toolbar" aria-label="語言設定">
@@ -36,10 +55,35 @@ footer{margin-top:35px;color:#a0aab0;font-size:10px;letter-spacing:.13em}
 <main>
 <div class="portrait-wrap"><img class="portrait" src="./952515945_1799818514430117_6963927323291398893_n.jpg" alt="個人照片"></div>
 <span class="eyebrow" data-i18n="eyebrow">A LITTLE INTRODUCTION</span>
-<h1 data-i18n="title">嗨，歡迎來到我的小世界</h1>
-<p class="intro" data-i18n="intro">喜歡用自己的步調探索生活，<br>把平凡的日子過成喜歡的模樣。<br>很高興你來到這裡 ♡</p>
-<div class="line"></div><h2 data-i18n="hobbiesTitle">MY HOBBIES</h2>
-<div class="hobbies"><span class="hobby" data-i18n="running">☁︎ 跑步</span><span class="hobby" data-i18n="dog">🐾 遛狗</span></div>
+<h1 data-i18n="title">陳樂瑄</h1>
+<p class="intro" data-i18n="intro">脾氣好的時候好，差的時候也很好。</p>
+<div class="profile-facts">
+  <div class="fact"><small data-i18n="birthdayLabel">BIRTHDAY</small><strong data-i18n="birthdayValue">6 月 13 日</strong></div>
+  <div class="fact"><small data-i18n="zodiacLabel">ZODIAC</small><strong data-i18n="zodiacValue">雙子座</strong></div>
+</div>
+<div class="line"></div>
+<span class="section-kicker">01 / ABOUT ME</span><h2 class="section-title" data-i18n="aboutTitle">關於我</h2>
+<p class="intro" data-i18n="aboutText">用自己的步調探索生活，喜歡跑步，也喜歡把日常過成自己喜歡的樣子。</p>
+<div class="line"></div>
+<span class="section-kicker">02 / MY PERSONALITY</span><h2 class="section-title" data-i18n="personalityTitle">我的個性</h2>
+<div class="personality-tags">
+  <button class="personality-tag" type="button" data-trait="easy" aria-pressed="true" data-i18n="easyTag">隨和</button>
+  <button class="personality-tag" type="button" data-trait="impulsive" aria-pressed="false" data-i18n="impulsiveTag">個性衝動</button>
+</div>
+<p class="trait-description" id="traitDescription" aria-live="polite" data-i18n="easyDescription">相處時不太拘束，能自然地融入不同的場合與氣氛。</p>
+<div class="line"></div>
+<span class="section-kicker">03 / MY FAVORITES</span><h2 class="section-title" data-i18n="favoritesTitle">我的喜好</h2>
+<div class="favorite-grid">
+  <div class="favorite-card"><small data-i18n="animeLabel">ANIME & CHARACTERS</small><strong data-i18n="animeValue">《獵人》｜西索<br>《排球少年》｜研磨</strong></div>
+  <div class="favorite-card"><small data-i18n="foodLabel">FOOD & DRINK</small><strong data-i18n="foodValue">咖啡凍<br>龜記｜紫葡蘆薈春</strong></div>
+  <div class="favorite-card"><small data-i18n="brandsLabel">FAVORITE BRANDS</small><strong>adidas<br>ASICS<br>New Balance</strong></div>
+  <div class="favorite-card"><small data-i18n="hobbyLabel">DAILY HOBBY</small><strong data-i18n="hobbyValue">☁︎ 跑步</strong></div>
+</div>
+<div class="color-dots" aria-label="喜歡的顏色">
+  <span class="color-dot" title="藍色" style="background:#9bbbdc"></span>
+  <span class="color-dot" title="綠色" style="background:#a9cfc0"></span>
+  <span class="color-dot" title="粉藍色" style="background:#c5e2ed"></span>
+</div>
 <div class="line"></div><h2 data-i18n="mottoTitle">MY MOTTO</h2>
 <blockquote class="motto"><small data-i18n="mottoLabel">A LITTLE REMINDER</small><span data-i18n="motto">一山還有一山高<br>雞蛋還有雞蛋糕</span></blockquote>
 <a class="social" href="https://www.instagram.com/1sikn_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><span aria-hidden="true">↗</span></a>
@@ -47,25 +91,45 @@ footer{margin-top:35px;color:#a0aab0;font-size:10px;letter-spacing:.13em}
 </main>
 <script>
 const translations={
-zh:{language:"語言",background:"背景",fontSize:"字體大小",eyebrow:"A LITTLE INTRODUCTION",title:"嗨，歡迎來到我的小世界",intro:"喜歡用自己的步調探索生活，<br>把平凡的日子過成喜歡的模樣。<br>很高興你來到這裡 ♡",hobbiesTitle:"MY HOBBIES",running:"☁︎ 跑步",dog:"🐾 遛狗",mottoTitle:"MY MOTTO",mottoLabel:"A LITTLE REMINDER",motto:"一山還有一山高<br>雞蛋還有雞蛋糕",footer:"THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY"},
-en:{language:"LANGUAGE",background:"BACKGROUND",fontSize:"TEXT SIZE",eyebrow:"A LITTLE INTRODUCTION",title:"Welcome to My Little World",intro:"I love exploring life at my own pace,<br>finding beauty in the little things.<br>So glad you're here ♡",hobbiesTitle:"MY HOBBIES",running:"☁︎ Running",dog:"🐾 Walking my dog",mottoTitle:"MY MOTTO",mottoLabel:"A LITTLE REMINDER",motto:"There is always a higher mountain.<br>And there's always room for cake.",footer:"THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY"}};
-function setLanguage(lang){document.documentElement.lang=lang==="zh"?"zh-Hant":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});document.getElementById("zhBtn").classList.toggle("active",lang==="zh");document.getElementById("enBtn").classList.toggle("active",lang==="en")}
-document.getElementById("zhBtn").addEventListener("click",()=>setLanguage("zh"));document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"));
-const themes={mist:"linear-gradient(135deg,#d9edf2 0%,#e3eee9 30%,#f5f5f3 55%,#f8e5ed 78%,#e9e0f5 100%)",blue:"linear-gradient(135deg,#d8e9f7 0%,#c8dce8 48%,#e4edf1 100%)",cream:"linear-gradient(135deg,#f5eadb 0%,#f1e2d8 50%,#e9e6db 100%)",lilac:"linear-gradient(135deg,#e8e0f5 0%,#e5d9ec 52%,#f5e5ee 100%)"};
-document.querySelectorAll("[data-theme]").forEach(btn=>btn.addEventListener("click",()=>{document.body.style.setProperty("--page-bg",themes[btn.dataset.theme]);document.querySelectorAll("[data-theme]").forEach(item=>item.classList.toggle("active",item===btn))}));
-document.getElementById("customColor").addEventListener("input",e=>{const c=e.target.value;document.body.style.setProperty("--page-bg","linear-gradient(135deg,"+c+",#ffffff 55%,"+c+")");document.querySelectorAll("[data-theme]").forEach(item=>item.classList.remove("active"))});
-// 滑鼠移動時，背景漸層與柔光圓暈會輕輕跟著偏移
+zh:{
+language:"語言",eyebrow:"A LITTLE INTRODUCTION",title:"陳樂瑄",intro:"脾氣好的時候好，差的時候也很好。",
+birthdayLabel:"BIRTHDAY",birthdayValue:"6 月 13 日",zodiacLabel:"ZODIAC",zodiacValue:"雙子座",
+aboutTitle:"關於我",aboutText:"用自己的步調探索生活，喜歡跑步，也喜歡把日常過成自己喜歡的樣子。",
+personalityTitle:"我的個性",easyTag:"隨和",impulsiveTag:"個性衝動",easyDescription:"相處時不太拘束，能自然地融入不同的場合與氣氛。",impulsiveDescription:"有時想到就會先行動，做事比較直接、憑直覺。",
+favoritesTitle:"我的喜好",animeLabel:"ANIME & CHARACTERS",animeValue:"《獵人》｜西索<br>《排球少年》｜研磨",foodLabel:"FOOD & DRINK",foodValue:"咖啡凍<br>龜記｜紫葡蘆薈春",brandsLabel:"FAVORITE BRANDS",hobbyLabel:"DAILY HOBBY",hobbyValue:"☁︎ 跑步",
+mottoTitle:"MY MOTTO",mottoLabel:"A LITTLE REMINDER",motto:"一山還有一山高<br>雞蛋還有雞蛋糕",footer:"THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY"
+},
+en:{
+language:"LANGUAGE",eyebrow:"A LITTLE INTRODUCTION",title:"Chen Le-Xuan",intro:"When I'm in a good mood, I'm nice. Even when I'm not, I'm still nice.",
+birthdayLabel:"BIRTHDAY",birthdayValue:"June 13",zodiacLabel:"ZODIAC",zodiacValue:"Gemini",
+aboutTitle:"About Me",aboutText:"I like exploring life at my own pace, going for runs, and making everyday moments my own.",
+personalityTitle:"My Personality",easyTag:"Easygoing",impulsiveTag:"Impulsive",easyDescription:"I feel comfortable around different people and adapt naturally to different vibes.",impulsiveDescription:"Sometimes I act as soon as an idea comes to mind and tend to follow my instincts.",
+favoritesTitle:"My Favorites",animeLabel:"ANIME & CHARACTERS",animeValue:"Hunter × Hunter | Hisoka<br>Haikyu!! | Kenma",foodLabel:"FOOD & DRINK",foodValue:"Coffee jelly<br>Guiji | Purple Grape Aloe Spring",brandsLabel:"FAVORITE BRANDS",hobbyLabel:"DAILY HOBBY",hobbyValue:"☁︎ Running",
+mottoTitle:"MY MOTTO",mottoLabel:"A LITTLE REMINDER",motto:"There is always a higher mountain.<br>And there's always room for cake.",footer:"THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY"
+}};
+function setLanguage(lang){
+document.documentElement.lang=lang==="zh"?"zh-Hant":"en";
+document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});
+document.getElementById("zhBtn").classList.toggle("active",lang==="zh");
+document.getElementById("enBtn").classList.toggle("active",lang==="en");
+}
+document.getElementById("zhBtn").addEventListener("click",()=>setLanguage("zh"));
+document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"));
+document.querySelectorAll("[data-trait]").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("[data-trait]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+ const lang=document.documentElement.lang==="en"?"en":"zh";
+ document.getElementById("traitDescription").innerHTML=translations[lang][btn.dataset.trait+"Description"];
+}));
 const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
 if(!motionQuery.matches){
-  window.addEventListener("pointermove",e=>{
-    const x=(e.clientX/window.innerWidth-.5)*34;
-    const y=(e.clientY/window.innerHeight-.5)*34;
-    document.documentElement.style.setProperty("--mx",x.toFixed(1)+"px");
-    document.documentElement.style.setProperty("--my",y.toFixed(1)+"px");
-  },{passive:true});
-  document.addEventListener("pointerleave",()=>{
-    document.documentElement.style.setProperty("--mx","0px");
-    document.documentElement.style.setProperty("--my","0px");
-  });
+ window.addEventListener("pointermove",e=>{
+  const x=(e.clientX/window.innerWidth-.5)*34,y=(e.clientY/window.innerHeight-.5)*34;
+  document.documentElement.style.setProperty("--mx",x.toFixed(1)+"px");
+  document.documentElement.style.setProperty("--my",y.toFixed(1)+"px");
+ },{passive:true});
+ document.addEventListener("pointerleave",()=>{
+  document.documentElement.style.setProperty("--mx","0px");
+  document.documentElement.style.setProperty("--my","0px");
+ });
 }
 </script></body></html>

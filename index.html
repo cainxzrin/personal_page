@@ -111,6 +111,12 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 .person-name small{color:#e1e9f1!important}
 .person-details{display:none!important}
 @media(max-width:480px){.favorite-people{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.person-photo{height:300px!important}.person-name{font-size:16px!important;padding:18px 6px 12px!important}}
+/* 人物姓名、生日與職業資訊 */
+.person-name{bottom:88px!important;padding-bottom:8px!important}
+.person-details{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:8px 10px 13px!important;background:linear-gradient(rgba(5,10,18,.0),rgba(5,10,18,.88))!important;color:#edf3fa!important;text-align:center!important;font-size:12px!important;line-height:1.65!important}
+.person-details p{margin:2px 0!important}
+.person-details span{color:#c4d6e4!important;font-size:11px!important}
+@media(max-width:480px){.person-name{bottom:82px!important}.person-details{font-size:10px!important;padding:6px 5px 10px!important}.person-details span{font-size:10px!important}}
 </style></head>
 <body>
 <div class="ambient a"></div><div class="ambient b"></div>
@@ -155,22 +161,22 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
   <article class="person-card">
     <img class="person-photo" src="./assets/hwang-inyoup.webp" alt="黃寅燁照片" loading="eager" draggable="false">
     <div class="person-name">黃寅燁<small>HWANG IN-YOUP</small></div>
-    <div class="person-details"><p>韓國｜演員・模特兒</p></div>
+    <div class="person-details"><p><span>生日</span>｜1991.01.19</p><p><span>職業</span>｜韓國演員・模特兒</p></div>
   </article>
   <article class="person-card">
     <img class="person-photo" src="./assets/sun-yorke.webp" alt="孫沁岳照片" loading="eager" draggable="false">
     <div class="person-name">孫沁岳<small>YORKE SUN</small></div>
-    <div class="person-details"><p>台灣｜演員・歌手・主持人・YouTuber</p><p>生日｜1986.07.15</p></div>
+    <div class="person-details"><p><span>生日</span>｜1986.07.15</p><p><span>職業</span>｜台灣演員・歌手・主持人・YouTuber</p></div>
   </article>
   <article class="person-card">
     <img class="person-photo" src="./assets/kim-joohun.webp" alt="金主訓照片" loading="eager" draggable="false">
-    <div class="person-name">金主訓<small>KIM JOO-HUN</small></div>
-    <div class="person-details"><p>韓國｜演員</p></div>
+    <div class="person-name">金主訓<small>JUHOON</small></div>
+    <div class="person-details"><p><span>生日</span>｜2008.01.03</p><p><span>職業</span>｜韓國歌手・舞者・模特兒・CORTIS 成員</p></div>
   </article>
   <article class="person-card">
     <img class="person-photo" src="./assets/cai-xukun.webp" alt="蔡徐坤照片" loading="eager" draggable="false">
-    <div class="person-name">蔡徐坤<small>CAI XUKUN</small></div>
-    <div class="person-details"><p>中國｜歌手・音樂製作人</p></div>
+    <div class="person-name">蔡徐坤<small>KUN / CAI XUKUN</small></div>
+    <div class="person-details"><p><span>生日</span>｜1998.08.02</p><p><span>職業</span>｜中國歌手・演員・原創音樂製作人</p></div>
   </article>
 </div>
 <div class="line"></div><h2 data-i18n="mottoTitle">MY MOTTO</h2>

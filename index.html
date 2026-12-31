@@ -131,6 +131,11 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 @keyframes flip-in-hor-bottom{0%{transform:rotateX(80deg);opacity:0}100%{transform:rotateX(0);opacity:1}}
 @media(max-width:560px){.top-quotes{grid-template-columns:1fr;gap:10px;margin-bottom:25px}.top-quote{min-height:88px;padding:14px}.top-quote span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.top-quote{animation:none!important;transition:none!important}}
+/* 滑鼠拖曳翻轉：兩張短句卡片可左右翻轉 */
+.top-quote{position:relative;transform-style:preserve-3d;cursor:grab;user-select:none;touch-action:pan-y}
+.top-quote:active{cursor:grabbing}
+.top-quote.is-spinning{transition:transform .65s cubic-bezier(.2,.75,.25,1)}
+@media(hover:hover){.top-quote:hover{will-change:transform}}
 
 </style></head>
 <body>
@@ -152,7 +157,6 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 <div class="portrait-wrap"><img class="portrait" src="./952515945_1799818514430117_6963927323291398893_n.jpg" alt="個人照片"></div>
 <span class="eyebrow" data-i18n="eyebrow">A LITTLE INTRODUCTION</span>
 <h1 data-i18n="title">陳樂瑄</h1>
-<p class="intro" data-i18n="intro">脾氣好的時候好，差的時候也很好。</p>
 <div class="profile-facts">
   <div class="fact"><small data-i18n="birthdayLabel">BIRTHDAY</small><strong data-i18n="birthdayValue">6 月 13 日</strong></div>
   <div class="fact"><small data-i18n="zodiacLabel">ZODIAC</small><strong data-i18n="zodiacValue">雙子座</strong></div>
@@ -180,12 +184,32 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
   <span class="color-dot" title="綠色" style="background:#a9cfc0"></span>
   <span class="color-dot" title="粉藍色" style="background:#c5e2ed"></span>
 </div>
-<div class="line"></div><h2 data-i18n="mottoTitle">MY MOTTO</h2>
-<blockquote class="motto"><small data-i18n="mottoLabel">A LITTLE REMINDER</small><span data-i18n="motto">一山還有一山高<br>雞蛋還有雞蛋糕</span></blockquote>
 <a class="social" href="https://www.instagram.com/1sikn_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><span aria-hidden="true">↗</span></a>
 <footer data-i18n="footer">THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY</footer>
 </main>
 <script>
+// 滑鼠左右拖曳卡片即可翻轉，放開後會回正
+document.querySelectorAll(".top-quote").forEach(card=>{
+ let dragging=false,startX=0,rotation=0;
+ card.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch")return;
+  dragging=true;startX=e.clientX;rotation=0;
+  card.classList.remove("is-spinning");card.setPointerCapture(e.pointerId);
+ });
+ card.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  rotation=(e.clientX-startX)*1.15;
+  card.style.transform="rotateY("+rotation+"deg)";
+ });
+ const finish=()=>{
+  if(!dragging)return;dragging=false;
+  card.classList.add("is-spinning");
+  card.style.transform="rotateY(0deg)";
+  window.setTimeout(()=>card.classList.remove("is-spinning"),700);
+ };
+ card.addEventListener("pointerup",finish);
+ card.addEventListener("pointercancel",finish);
+});
 const translations={
 zh:{
 language:"語言",eyebrow:"A LITTLE INTRODUCTION",title:"陳樂瑄",intro:"脾氣好的時候好，差的時候也很好。",

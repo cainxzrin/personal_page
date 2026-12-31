@@ -137,8 +137,44 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
 .top-quote.is-spinning{transition:transform .65s cubic-bezier(.2,.75,.25,1)}
 @media(hover:hover){.top-quote:hover{will-change:transform}}
 
+
+/* CLX 開場、互動光影、3D 玻璃球與捲動進場 */
+#clx-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#26384d,#0a0f18 68%);transition:opacity .8s ease,visibility .8s ease}
+#clx-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{text-align:center}
+.loader-mark{font:600 clamp(48px,10vw,82px)/1.1 Georgia,serif;letter-spacing:.22em;color:#edf5ff;text-shadow:0 0 35px #9ac9ed77;animation:clx-breathe 1.8s ease-in-out infinite}
+.loader-caption{margin-top:18px;color:#a9bfd1;font:10px/1.5 sans-serif;letter-spacing:.42em}
+@keyframes clx-breathe{50%{opacity:.65;transform:scale(.97);text-shadow:0 0 55px #b6a4e8aa}}
+body{--glow-x:50%;--glow-y:30%}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--glow-x) var(--glow-y),rgba(123,171,210,.13),transparent 68%);opacity:.9;transition:opacity .2s}
+main{overflow:hidden}
+.glass-orb-stage{position:relative;display:grid;place-items:center;height:190px;margin:0 auto 10px;perspective:900px}
+.glass-orb{position:relative;width:132px;height:132px;border-radius:50%;cursor:grab;touch-action:none;transform-style:preserve-3d;will-change:transform;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.92) 0 2%,rgba(188,220,255,.48) 8%,rgba(110,151,198,.16) 34%,rgba(151,117,190,.22) 60%,rgba(220,232,255,.08) 72%);border:1px solid rgba(224,239,255,.55);box-shadow:inset -15px -18px 35px rgba(10,20,42,.55),inset 12px 12px 28px rgba(255,255,255,.24),0 0 48px rgba(126,169,221,.23),0 24px 45px rgba(0,0,0,.28)}
+.glass-orb:before,.glass-orb:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.glass-orb:before{inset:12px 22px 54px 16px;border-top:2px solid rgba(255,255,255,.68);border-left:1px solid rgba(255,255,255,.35);transform:rotate(-28deg);filter:blur(.3px)}
+.glass-orb:after{width:48px;height:48px;right:15px;bottom:18px;background:radial-gradient(circle,rgba(187,160,236,.35),transparent 70%);filter:blur(8px)}
+.orb-ring{position:absolute;width:168px;height:168px;border:1px solid rgba(177,207,238,.22);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);pointer-events:none}
+.orb-caption{position:absolute;bottom:0;color:#aebfd0;font:9px/1.4 sans-serif;letter-spacing:.28em}
+.memories-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr;grid-template-rows:170px 145px;gap:13px;max-width:900px;margin:0 auto}
+.memory-tile{position:relative;overflow:hidden;min-height:130px;border:1px solid rgba(220,236,250,.2);border-radius:18px;background:linear-gradient(145deg,rgba(220,235,250,.13),rgba(220,235,250,.035));box-shadow:0 15px 35px rgba(0,0,0,.2);text-align:left}
+.memory-tile:first-child{grid-row:span 2}
+.memory-tile img{width:100%;height:100%;min-height:130px;display:block;object-fit:cover;filter:saturate(.78);opacity:.88;transition:transform .7s ease,filter .5s}
+.memory-tile:hover img{transform:scale(1.045);filter:saturate(1)}
+.memory-tile .memory-label{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 13px;background:linear-gradient(transparent,rgba(5,10,18,.86));color:#f0f5fb;font:10px/1.5 sans-serif;letter-spacing:.18em}
+.memory-tile .memory-label strong{display:block;margin-bottom:3px;font:500 16px/1.5 inherit;letter-spacing:.08em}
+.memory-placeholder{display:flex;flex-direction:column;justify-content:space-between;padding:17px;background:radial-gradient(circle at 80% 15%,rgba(160,146,205,.22),transparent 42%),linear-gradient(145deg,rgba(116,158,190,.16),rgba(182,142,184,.08))}
+.memory-placeholder:after{content:"";position:absolute;width:100px;height:100px;right:-24px;bottom:-35px;border:1px solid rgba(220,236,250,.17);border-radius:50%;box-shadow:0 0 0 14px rgba(220,236,250,.025),0 0 0 28px rgba(220,236,250,.02)}
+.memory-placeholder small{color:#a9bfd1;font:9px sans-serif;letter-spacing:.2em}
+.memory-placeholder strong{position:relative;z-index:1;color:#e7eef7;font:500 16px/1.5 Georgia,serif;letter-spacing:.06em}
+.memory-placeholder span{position:relative;z-index:1;color:#aab9c8;font:10px sans-serif;letter-spacing:.1em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){.glass-orb-stage{height:160px}.glass-orb{width:112px;height:112px}.orb-ring{width:145px;height:145px}.memories-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 130px}.memory-tile:first-child{grid-row:span 2}.memory-tile:nth-child(3){grid-column:2}.memory-tile{min-height:120px}}
+@media(prefers-reduced-motion:reduce){#clx-loader,.loader-mark,.reveal,.glass-orb,.memory-tile img{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
 </style></head>
 <body>
+<div id="clx-loader" aria-label="CLX loading"><div class="loader-inner"><div class="loader-mark">CLX</div><div class="loader-caption">A LITTLE WORLD OF MINE</div></div></div>
 <div class="ambient a"></div><div class="ambient b"></div>
 <nav class="toolbar" aria-label="語言設定">
 <div class="tool-group"><span class="tool-label" data-i18n="language">語言</span><button class="tool-btn active" id="zhBtn" type="button">中文</button><button class="tool-btn" id="enBtn" type="button">EN</button></div>
@@ -154,6 +190,7 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
     <span data-i18n="motto">一山還有一山高<br>雞蛋還有雞蛋糕</span>
   </div>
 </div>
+<div class="glass-orb-stage" aria-label="可用滑鼠拖曳旋轉的玻璃球"><div class="orb-ring"></div><div class="glass-orb" id="glassOrb" role="img" aria-label="3D 玻璃球"></div><span class="orb-caption">DRAG TO ROTATE</span></div>
 <div class="portrait-wrap"><img class="portrait" src="./952515945_1799818514430117_6963927323291398893_n.jpg" alt="個人照片"></div>
 <span class="eyebrow" data-i18n="eyebrow">A LITTLE INTRODUCTION</span>
 <h1 data-i18n="title">陳樂瑄</h1>
@@ -184,6 +221,16 @@ h2,.section-kicker,.fact small,.favorite-card small,.person-name small,footer{co
   <span class="color-dot" title="綠色" style="background:#a9cfc0"></span>
   <span class="color-dot" title="粉藍色" style="background:#c5e2ed"></span>
 </div>
+<div class="line"></div>
+<section class="reveal" aria-labelledby="memoriesTitle">
+  <span class="section-kicker">04 / MEMORIES</span><h2 class="section-title" id="memoriesTitle">生活片刻</h2>
+  <div class="memories-grid">
+    <article class="memory-tile"><img src="./952515945_1799818514430117_6963927323291398893_n.jpg" alt="生活照片"><div class="memory-label"><strong>Little Moments</strong>FRAGMENTS OF MY DAYS</div></article>
+    <article class="memory-tile memory-placeholder"><small>MEMORY 02</small><strong>Everyday<br>details.</strong><span>A MOMENT TO KEEP</span></article>
+    <article class="memory-tile memory-placeholder"><small>MEMORY 03</small><strong>More to<br>come.</strong><span>COLLECTING MOMENTS</span></article>
+  </div>
+</section>
+<div class="line"></div>
 <a class="social" href="https://www.instagram.com/1sikn_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><span aria-hidden="true">↗</span></a>
 <footer data-i18n="footer">THANK YOU FOR STOPPING BY · HAVE A LOVELY DAY</footer>
 </main>
@@ -282,5 +329,20 @@ document.querySelectorAll(".person-card").forEach(card=>{
  card.addEventListener("lostpointercapture",stop);
 });
 
+
+
+// CLX 開場動畫：頁面完成載入後淡出
+window.addEventListener("load",()=>{const loader=document.getElementById("clx-loader");if(loader)window.setTimeout(()=>loader.classList.add("done"),850)});
+window.setTimeout(()=>{const loader=document.getElementById("clx-loader");if(loader)loader.classList.add("done")},2600);
+// 玻璃球滑鼠拖曳旋轉
+(()=>{const orb=document.getElementById("glassOrb");if(!orb)return;let down=false,lastX=0,lastY=0,rx=0,ry=0;
+orb.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;down=true;lastX=e.clientX;lastY=e.clientY;orb.style.cursor="grabbing";orb.setPointerCapture(e.pointerId)});
+orb.addEventListener("pointermove",e=>{if(!down)return;ry+=(e.clientX-lastX)*.85;rx=Math.max(-55,Math.min(55,rx-(e.clientY-lastY)*.65));lastX=e.clientX;lastY=e.clientY;orb.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)"});
+const stop=()=>{down=false;orb.style.cursor="grab"};orb.addEventListener("pointerup",stop);orb.addEventListener("pointercancel",stop);orb.addEventListener("lostpointercapture",stop);
+})();
+// 滑鼠光影跟隨
+window.addEventListener("pointermove",e=>{document.body.style.setProperty("--glow-x",e.clientX+"px");document.body.style.setProperty("--glow-y",e.clientY+"px")},{passive:true});
+// 區塊進入視窗時淡入
+(()=>{const targets=document.querySelectorAll("main > .line, main > .section-kicker, main > .section-title, main > .intro, main > .personality-tags, main > .trait-description, main > .favorite-grid, main > .color-dots, main > section.reveal");targets.forEach(el=>el.classList.add("reveal"));if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");io.unobserve(entry.target)}}),{threshold:.12});targets.forEach(el=>io.observe(el))}else targets.forEach(el=>el.classList.add("visible"))})();
 
 </script></body></html>
